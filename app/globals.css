@@ -73,6 +73,10 @@
 /* Pictures that are blended into the page with multiply (the Continuum mockups, drawn on a light background) turn black on a
    dark page. In dark mode show them as they are, as light cards. */
 .dark .mix-blend-multiply { mix-blend-mode: normal; border-radius: 1rem; }
+/* the headline cat: its ink stems and leaves are drawn light in dark mode (a second copy of the picture) */
+.cat-dark { display: none; }
+.dark .cat-light { display: none; }
+.dark .cat-dark { display: block; }
 .dark .text-black { color: #0b0b0d; }
 .dark .btn-dark { background: #f3f2ed; color: #0b0b0d; }
 .dark .btn-ghost { border-color: #3b3c42; color: #ededf0; }

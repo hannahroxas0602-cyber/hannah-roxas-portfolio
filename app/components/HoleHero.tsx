@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import Melt from "@/app/components/Melt";
 import InlineShot from "@/app/components/InlineShot";
@@ -43,11 +44,21 @@ function LocalTime() {
   );
 }
 
-// The hare from my cursor, mid-leap, sitting in the headline. It hops when you hover.
-function Hare() {
-  const mask = "url(/images/moving.png) center / contain no-repeat";
+// My cat in bunny ears with the pocket watch and the daisies, sitting in the headline.
+// The negative margins let it stand taller than the letters without pushing the lines apart.
+function CatBunny() {
   return (
-    <motion.span aria-hidden whileHover={{ x: 18, y: -10, rotate: -8 }} transition={{ type: "spring", stiffness: 260, damping: 12 }} className="inline-block h-[0.62em] w-[0.78em] cursor-pointer align-[-0.02em] bg-neutral-950" style={{ WebkitMask: mask, mask }} />
+    <>
+      {/* phones: just the cat, ears and watch (the daisies would be too fine to read), on the same line as "curiouser:" */}
+      <span aria-hidden className="-my-[0.7em] ml-0 inline-block h-[1.38em] align-[0.6em] max-[374px]:h-[1.15em] sm:hidden">
+        <Image src="/images/hero/cat-bunny-phone.webp" alt="" width={430} height={420} unoptimized className="h-full w-auto" />
+      </span>
+      {/* tablet and up: the cat with the daisies */}
+      <span aria-hidden className="-my-[0.5em] ml-[0.06em] hidden h-[1.8em] align-[-0.08em] sm:inline-block">
+        <Image src="/images/hero/cat-bunny.webp" alt="" width={623} height={600} priority unoptimized className="cat-light h-full w-auto" />
+        <Image src="/images/hero/cat-bunny-dark.webp" alt="" width={623} height={600} unoptimized className="cat-dark h-full w-auto" />
+      </span>
+    </>
   );
 }
 
@@ -74,7 +85,7 @@ export default function HoleHero() {
 
         <Melt as="div" mode="load" start={landed} maxBlur={3.4} duration={1.9} delay={0.1} className="mt-7">
           <h1 className="font-display text-[clamp(2.2rem,6cqw,5.4rem)] leading-[0.96] font-medium tracking-[-0.05em] text-neutral-950">
-            Curiouser and <Em>curiouser</Em>: <Hare />
+            Curiouser <br className="sm:hidden" />and <Em>curiouser</Em><span className="ml-[0.14em]">:</span> <CatBunny />
             <br />
             a product <InlineShot /> designer
             <br />
