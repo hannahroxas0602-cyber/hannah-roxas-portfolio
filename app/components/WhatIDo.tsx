@@ -153,7 +153,7 @@ export default function WhatIDo() {
           </h2>
           <div>
             <p className="max-w-md text-base leading-relaxed text-neutral-600">
-              I research it, design it and build it, so nothing gets lost between the mock and the product.
+              One person from the first question to the finished thing, so nothing gets lost between the mock and the product.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a href={social.resume} target="_blank" rel="noopener noreferrer" data-cursor="Resume" className="btn btn-dark">

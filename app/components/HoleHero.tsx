@@ -7,7 +7,6 @@ import Melt from "@/app/components/Melt";
 import InlineShot from "@/app/components/InlineShot";
 import Stopwatch from "@/app/components/Stopwatch";
 import CountUp from "@/app/components/CountUp";
-import { Em } from "@/app/components/Em";
 import { useLanded } from "@/app/components/landing";
 import { social } from "@/app/data/social";
 
@@ -44,17 +43,17 @@ function LocalTime() {
   );
 }
 
-// My cat in bunny ears with the pocket watch and the daisies, sitting in the headline.
+// My cat in bunny ears with the pocket watch and the daisies, after the word "designer".
 // The negative margins let it stand taller than the letters without pushing the lines apart.
 function CatBunny() {
   return (
     <>
-      {/* phones: just the cat, ears and watch (the daisies would be too fine to read), on the same line as "curiouser:" */}
-      <span aria-hidden className="-my-[0.7em] ml-0 inline-block h-[1.38em] align-[0.6em] max-[374px]:h-[1.15em] sm:hidden">
+      {/* phones: just the cat, ears and watch (the daisies would be too fine to read), after "designer" */}
+      <span aria-hidden className="-mt-[1.2em] -mb-[0.5em] inline-block h-[1.42em] align-[0.5em] sm:hidden">
         <Image src="/images/hero/cat-bunny-phone.webp" alt="" width={430} height={420} unoptimized className="h-full w-auto" />
       </span>
       {/* tablet and up: the cat with the daisies */}
-      <span aria-hidden className="-my-[0.5em] ml-[0.06em] hidden h-[1.8em] align-[-0.08em] sm:inline-block">
+      <span aria-hidden className="-mt-[1.4em] -mb-[0.5em] hidden h-[1.7em] align-[0.5em] sm:inline-block">
         <Image src="/images/hero/cat-bunny.webp" alt="" width={623} height={600} priority unoptimized className="cat-light h-full w-auto" />
         <Image src="/images/hero/cat-bunny-dark.webp" alt="" width={623} height={600} unoptimized className="cat-dark h-full w-auto" />
       </span>
@@ -74,7 +73,7 @@ export default function HoleHero() {
 
   return (
     <section id="info" data-rail="Intro" className="@container relative overflow-hidden">
-      <div className="relative mx-auto flex max-w-7xl flex-col px-6 pt-24 pb-12 sm:px-10 @3xl:min-h-[calc(100svh-1rem)] @3xl:justify-center @3xl:pt-12 @3xl:pb-28">
+      <div className="relative mx-auto flex max-w-7xl flex-col px-6 pt-24 pb-12 max-sm:pt-6 sm:px-10 @3xl:min-h-[calc(100svh-1rem)] @3xl:justify-center @3xl:pt-12 @3xl:pb-28">
         <motion.div {...(landed ? rise(0) : hidden)} className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <span className="inline-flex items-center gap-2 rounded-full bg-neutral-100 py-1 pr-3 pl-2.5 text-[12px] font-medium text-neutral-800">
             <span aria-hidden className="size-2 rounded-full bg-[#3ec3ff] shadow-[0_0_0_3px_rgba(62,195,255,0.25)]" />
@@ -84,23 +83,30 @@ export default function HoleHero() {
         </motion.div>
 
         <Melt as="div" mode="load" start={landed} maxBlur={3.4} duration={1.9} delay={0.1} className="mt-7">
-          <h1 className="font-display text-[clamp(2.2rem,6cqw,5.4rem)] leading-[0.96] font-medium tracking-[-0.05em] text-neutral-950">
-            Curiouser <br className="sm:hidden" />and <Em>curiouser</Em><span className="ml-[0.14em]">:</span> <CatBunny />
-            <br />
-            a product <InlineShot /> designer
-            <br />
-            who ships the code.
+          <h1 className="font-display text-[clamp(2.2rem,6cqw,5.4rem)] max-sm:text-[calc((100vw-3.2rem)/9.6)] leading-[0.96] font-medium tracking-[-0.05em] text-neutral-950">
+            {/* the Alice line: a small lead-in, one font all the way through */}
+            <span className="mb-3 block text-[clamp(1.55rem,3.1cqw,2.7rem)] leading-none text-neutral-700 max-sm:text-[calc((100vw-3.2rem)/12.6)] sm:mb-4">
+              <span className="serif-em">Curiouser and curiouser:</span>
+            </span>
+            {/* what I am, with the cat after "designer" */}
+            a product and <br className="sm:hidden" />
+            brand designer <CatBunny />
+            {/* what sets me apart, with the work previews after "code." */}
+            <span className="block">
+              who ships the <br className="sm:hidden" />
+              code. <InlineShot />
+            </span>
           </h1>
         </Melt>
 
         <div className="mt-10 grid gap-8 @3xl:grid-cols-[1.1fr_1fr] @3xl:items-end @3xl:gap-16">
           <div>
             <motion.p {...(landed ? rise(2) : hidden)} className="max-w-[34rem] text-base leading-relaxed text-neutral-600 sm:text-lg">
-              Hello, I&apos;m{" "}
+              Hi, I&apos;m{" "}
               <a href={social.linkedin} target="_blank" rel="noopener noreferrer" data-cursor="View LinkedIn" className="link-underline font-medium text-neutral-950">
-                Hannah Roxas
+                Hannah
               </a>
-              . I follow the white rabbit from research to shipped code. Most recently: Learvo, an AI study tool, and Continuum, a care platform for surrogacy.
+              ! I&apos;ve redesigned a landing page, made onboarding feel easy and even drawn a mascot named Lenny. Posters and brand work make me just as happy!
             </motion.p>
             <motion.div {...(landed ? rise(3) : hidden)} className="mt-7 flex flex-wrap items-center gap-3">
               <a href="#works" data-cursor="See the work" className="btn btn-dark group !pr-3">
